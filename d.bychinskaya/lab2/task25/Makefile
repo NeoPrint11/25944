@@ -1,10 +1,10 @@
-CFLAGS ?= -O2 -Wall -Wextra
+CC = cc
+CFLAGS = -O
 
-.PHONY: all clean
 all: task25
 
 task25: lab25.c
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o task25 lab25.c $(LDLIBS)
 
 clean:
-	$(RM) task25
+	rm -f task25

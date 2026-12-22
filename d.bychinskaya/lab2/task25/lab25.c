@@ -143,10 +143,9 @@ int main(int argc, char *argv[])
         fprintf(stderr, "Usage: %s [-h|--help]\n", argv[0]);
         return 1;
     }
-    if (setlocale(LC_CTYPE, "") == NULL) // берём кодировку и правила регистра из окружения
+    if (setlocale(LC_CTYPE, "") == NULL) // при неверной локали используем стандартную C
     {
-        fprintf(stderr, "Cannot select the character locale from the environment.\n");
-        return 1;
+        setlocale(LC_CTYPE, "C");
     }
     action.sa_flags = 0; // не включаем дополнительные режимы обработки
     action.sa_handler = SIG_IGN;
